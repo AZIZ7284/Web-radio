@@ -1,31 +1,37 @@
-tiker.html
 <!DOCTYPE html>
 <html lang="ar">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@700;900&display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;background:transparent;overflow:hidden}
-#bar{position:fixed;left:0;right:0;bottom:0;height:70px;display:flex;flex-direction:row-reverse;background:rgba(6,40,28,.88);border-top:3px solid #d4a84e;font-family:'Tajawal',Arial,sans-serif}
-#lab{flex:none;padding:0 26px 0 30px;background:#d4a84e;color:#06281c;font:900 38px/70px 'Tajawal',Arial;clip-path:polygon(22px 0,100% 0,100% 100%,0 100%)}
-#t{flex:none;padding:0 20px;background:#06281c;color:#d4a84e;font:bold 38px/70px Arial;direction:ltr;border-right:3px solid #d4a84e}
-#n{flex:1;overflow:hidden;position:relative}
-#trk{position:absolute;top:0;left:0;display:flex;direction:ltr;white-space:nowrap;animation:s 40s linear infinite}
-#trk span{color:#fff;font:800 34px/70px 'Tajawal',Arial;direction:rtl;padding:0 10px}
-#trk b{color:#d4a84e;font-size:22px;padding:0 24px}
-@keyframes s{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+html,body{margin:0;background:transparent;overflow:hidden;font-family:'Tajawal',Arial,sans-serif}
+#box{position:fixed;top:34px;right:34px;display:flex;align-items:stretch;direction:rtl;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.35);animation:in 1.2s ease-out both}
+#live{background:#c62828;color:#fff;font:900 30px/1 'Tajawal',Arial;padding:0 18px;display:flex;align-items:center;gap:10px}
+#live i{width:14px;height:14px;border-radius:50%;background:#fff;animation:blink 1s infinite}
+#txt{background:rgba(6,40,28,.9);border-right:4px solid #d4a84e;padding:10px 22px;min-width:300px}
+#name{color:#fff;font:900 40px/1.1 'Tajawal',Arial}
+#sub{position:relative;height:32px;overflow:hidden}
+#sub div{position:absolute;right:0;color:#d4a84e;font:700 26px/32px 'Tajawal',Arial;white-space:nowrap;opacity:0;animation:rot 12s infinite}
+#sub div:nth-child(2){animation-delay:4s}
+#sub div:nth-child(3){animation-delay:8s}
+#sub b{direction:ltr;display:inline-block}
+@keyframes blink{50%{opacity:.2}}
+@keyframes in{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes rot{0%{opacity:0;transform:translateY(20px)}5%,30%{opacity:1;transform:none}35%,100%{opacity:0;transform:translateY(-20px)}}
 </style>
 </head>
 <body>
-<div id="bar"><div id="lab">إذاعة قالمة</div><div id="n"><div id="trk"></div></div><div id="t"></div></div>
-<script>
-var NEWS=["إذاعة قالمة","معكم يستمر التميز"];
-var one="";for(var r=0;r<4;r++)NEWS.forEach(function(x){one+="<span>"+x+"</span><b>◆</b>"});
-document.getElementById("trk").innerHTML=one+one;
-var t=document.getElementById("t");
-function c(){t.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Africa/Algiers'})}
-c();setInterval(c,1000);
-</script>
+<div id="box">
+ <div id="txt">
+  <div id="name">إذاعة قالمة</div>
+  <div id="sub">
+   <div>معكم يستمر التميز</div>
+   <div>على الأثير <b>FM 97.6 · 106.5</b></div>
+   <div>تابعونا على صفحة الإذاعة</div>
+  </div>
+ </div>
+ <div id="live"><i></i>مباشر</div>
+</div>
 </body>
 </html>
