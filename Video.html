@@ -1,17 +1,37 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<style>html,body{margin:0;height:100%;background:transparent;overflow:hidden}#p{position:fixed;inset:0;width:100vw;height:100vh}</style></head>
-<body><div id="p"></div>
-<script>
-var VIDEO=new URLSearchParams(location.search).get('v')||'lrZryJQVgRk';
-var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
-var player;
-function onYouTubeIframeAPIReady(){
- player=new YT.Player('p',{videoId:VIDEO,host:'https://www.youtube-nocookie.com',
-  playerVars:{autoplay:1,controls:0,rel:0,playsinline:1,modestbranding:1,iv_load_policy:3,origin:location.origin},
-  events:{onReady:function(e){e.target.unMute();e.target.setVolume(100);e.target.playVideo();
-    setTimeout(function(){if(e.target.getPlayerState()!==1){e.target.mute();e.target.playVideo();}},1500);},
-   onStateChange:function(e){if(e.data===1){e.target.unMute();}}}});
-}
-document.addEventListener('click',function(){if(player){player.unMute();player.setVolume(100);player.playVideo();}});
-</script></body></html>
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@700;900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:transparent;overflow:hidden;font-family:'Tajawal',Arial,sans-serif}
+#box{position:fixed;top:34px;right:34px;display:flex;align-items:stretch;direction:rtl;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.35);animation:in 1.2s ease-out both}
+#live{background:#c62828;color:#fff;font:900 30px/1 'Tajawal',Arial;padding:0 18px;display:flex;align-items:center;gap:10px}
+#live i{width:14px;height:14px;border-radius:50%;background:#fff;animation:blink 1s infinite}
+#txt{background:rgba(6,40,28,.9);border-right:4px solid #d4a84e;padding:10px 22px;min-width:300px}
+#name{color:#fff;font:900 40px/1.1 'Tajawal',Arial}
+#sub{position:relative;height:32px;overflow:hidden}
+#sub div{position:absolute;right:0;color:#d4a84e;font:700 26px/32px 'Tajawal',Arial;white-space:nowrap;opacity:0;animation:rot 12s infinite}
+#sub div:nth-child(2){animation-delay:4s}
+#sub div:nth-child(3){animation-delay:8s}
+#sub b{direction:ltr;display:inline-block}
+@keyframes blink{50%{opacity:.2}}
+@keyframes in{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes rot{0%{opacity:0;transform:translateY(20px)}5%,30%{opacity:1;transform:none}35%,100%{opacity:0;transform:translateY(-20px)}}
+</style>
+</head>
+<body>
+<div id="box">
+ <div id="txt">
+  <div id="name">إذاعة قالمة</div>
+  <div id="sub">
+   <div>معكم يستمر التميز</div>
+   <div>على الأثير <b>FM 97.6 · 106.5</b></div>
+   <div>تابعونا على صفحة الإذاعة</div>
+  </div>
+ </div>
+ <div id="live"><i></i>مباشر</div>
+</div>
+</body>
+</html>
